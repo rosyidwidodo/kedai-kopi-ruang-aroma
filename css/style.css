@@ -45,3 +45,11 @@ footer{border-top:1px solid var(--line);padding:1.5rem 1rem;text-align:center;co
 .sheet{left:auto;top:0;width:400px;border-radius:0;max-height:none}.stats{grid-template-columns:repeat(4,1fr)}.pform{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media(max-width:699px){
+  .scroll table,.scroll tbody,.scroll tr,.scroll td{display:block;width:100%}
+  .scroll thead{display:none}
+  .scroll tr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;margin-bottom:.7rem}
+  .scroll td,#obody td:nth-child(4){display:flex;justify-content:space-between;gap:1rem;border:0;padding:.25rem 0;white-space:normal;text-align:right;min-width:0;max-width:none}
+  .scroll td[data-l]::before{content:attr(data-l);color:var(--mut);text-align:left;flex-shrink:0}
+  .scroll td:last-child:not([data-l]){justify-content:flex-end;gap:.5rem;padding-top:.5rem}
+}
