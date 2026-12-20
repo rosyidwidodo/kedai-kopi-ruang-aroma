@@ -22,6 +22,6 @@ export default wrap(async (req, res) => {
     body: JSON.stringify({ transaction_details: { order_id, gross_amount: total }, item_details: lines, customer_details: { first_name: customer.name, email: customer.email, phone: customer.phone } }),
   });
   const m = await r.json();
-  if (!r.ok) throw new Error((m.error_messages || []).join(', ') || 'Midtrans menolak transaksi');
+  if (!r.ok) throw new Error((m.error_messages || []).join(', ') || m.status_message || JSON.stringify(m));
   res.status(200).json({ token: m.token, order_id });
 });
