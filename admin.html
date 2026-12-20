@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin · Ruang Aroma</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<header><div class="bar wrap"><div class="logo">Ruang<span>Aroma</span> Admin</div><a class="btn ghost sm" href="/">Lihat toko</a></div></header>
+<main class="wrap">
+<form id="login" style="max-width:360px;margin:2rem auto"><h2>Masuk admin</h2><input id="pw" type="password" placeholder="Password admin" required><button class="btn">Masuk</button><p class="err" id="lerr"></p></form>
+<div id="app" hidden>
+<div class="stats" id="stats"></div>
+<div class="tabs"><button class="btn on" data-tab="orders">Penjualan</button><button class="btn ghost" data-tab="prods">Produk</button></div>
+<section id="orders"><div class="scroll"><table><thead><tr><th>Waktu</th><th>Order</th><th>Pelanggan</th><th>Pesanan</th><th>Total</th><th>Status</th></tr></thead><tbody id="obody"></tbody></table></div></section>
+<section id="prods" hidden>
+<form class="pform" id="pf"><input name="name" placeholder="Nama menu" required><input name="price" type="number" min="0" placeholder="Harga (Rp)" required><input name="stock" type="number" min="0" placeholder="Stok" value="50" required><input name="img" placeholder="Path/URL gambar, mis. img/Menu/1.jpg"><textarea name="description" placeholder="Deskripsi" rows="2" style="grid-column:1/-1"></textarea>
+<label class="mut"><input type="checkbox" name="active" checked style="width:auto"> Tampil di toko</label><div class="row"><button class="btn" id="psave">Simpan produk</button><button type="button" class="btn ghost" id="pcancel" hidden>Batal edit</button></div></form>
+<div class="scroll"><table><thead><tr><th>Menu</th><th>Harga</th><th>Stok</th><th>Status</th><th></th></tr></thead><tbody id="pbody"></tbody></table></div></section>
+</div><p class="err" id="err"></p></main>
+<script src="js/admin.js"></script></body></html>
