@@ -33,3 +33,5 @@ document.addEventListener('click', async (e) => {
   if (b.dataset.del && confirm('Hapus menu ini?')) { try { await api('/api/products?id=' + b.dataset.del, 'DELETE'); await refresh(); } catch (er) { $('#err').textContent = er.message; } }
 });
 if (pw) enter();
+$('#logout').onclick = () => { sessionStorage.removeItem('pw'); location.reload(); };
+
