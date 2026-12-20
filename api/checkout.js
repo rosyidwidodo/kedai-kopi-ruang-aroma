@@ -19,7 +19,7 @@ export default wrap(async (req, res) => {
   const r = await fetch(midBase() + '/snap/v1/transactions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json', Authorization: 'Basic ' + Buffer.from(process.env.MIDTRANS_SERVER_KEY + ':').toString('base64') },
-    body: JSON.stringify({ transaction_details: { order_id, gross_amount: total }, item_details: lines, customer_details: { first_name: customer.name, email: customer.email, phone: customer.phone } }),
+        body: JSON.stringify({ transaction_details: { order_id, gross_amount: total }, item_details: lines, customer_details: { first_name: customer.name, phone: customer.phone, ...(customer.email ? { email: customer.email } : {}) } }),
   });
   const m = await r.json();
   if (!r.ok) throw new Error((m.error_messages || []).join(', ') || m.status_message || JSON.stringify(m));
