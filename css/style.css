@@ -1,3 +1,5 @@
+[hidden]{display:none!important}
+#obody td:nth-child(4){white-space:normal;min-width:200px;max-width:320px}
 :root{--bg:#17100b;--card:#221912;--line:#3a2c20;--fg:#f6eee5;--mut:#b3a291;--pri:#c8955f;--ok:#5bbd8a;--bad:#e8695f}
 *{box-sizing:border-box;margin:0}
 body{font:15px/1.5 Poppins,system-ui,sans-serif;background:var(--bg);color:var(--fg)}
